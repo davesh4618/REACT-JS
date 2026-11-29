@@ -1,19 +1,93 @@
-import { useState } from 'react'
-
-import './App.css'
-import InputBox from './component/InputBox'
+import { useState } from "react";
+import "./App.css";
+import InputBox from "./component/InputBox";
+import useCurrencyinfo from "./hooks/useCurrencyinfo.js";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [amount, setAmount] = useState(0);
+  const [from, setFrom] = useState("usd");
+  const [to, setTo] = useState("inr");
+  const [convertedAmount, setConvertedAmount] = useState(0);
+
+  const currencyInfo = useCurrencyinfo(from);
+  const option = Object.keys(currencyInfo || {});
+  console.log(option)
+
+  const swap = () => {
+    setFrom(to);
+    setTo(from);
+    setConvertedAmount(amount);
+    setAmount(convertedAmount);
+  };
+
+  const convert = () => {
+    if (currencyInfo[to] === undefined) return;
+
+    setConvertedAmount(Number(amount) * currencyInfo[to]);
+  };
 
   return (
-    <>
-      <h1 className="text-3xl font-bold underline bg-green-300">
-        Hello world!
-      </h1>
-      <InputBox/>
-    </>
-  )
+    <div
+      className="w-full min-h-screen flex flex-wrap justify-center items-center bg-cover bg-no-repeat"
+      style={{
+        backgroundImage: `url('https://images.pexels.com/photos/3532540/pexels-photo-3532540.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2')`,
+      }}
+    >
+      <div className="w-full">
+        <div className="w-full max-w-md mx-auto border border-gray-600 rounded-lg p-5 backdrop-blur-sm bg-white/30">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              convert();
+            }}
+          >
+            {/* From */}
+            <div className="w-full mb-1">
+              <InputBox
+                label="From"
+                amount={amount}
+                currencyOptions={option}
+                onCurrencyChange={(currency) => setFrom(currency)}
+                selectCurrency={from}
+                onAmountChange={(amount) => setAmount(amount)}
+              />
+            </div>
+
+            {/* Swap */}
+            <div className="relative w-full h-0.5">
+              <button
+                type="button"
+                className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 border-2 border-white rounded-md bg-blue-600 text-white px-2 py-0.5"
+                onClick={swap}
+              >
+                Swap
+              </button>
+            </div>
+
+            {/* To */}
+            <div className="w-full mt-1 mb-4">
+              <InputBox
+  label="To"
+  amount={convertedAmount}
+  currencyOptions={option}
+  onCurrencyChange={(currency) => setTo(currency)}
+  selectCurrency={to}
+  amountDisable
+/>
+            </div>
+
+            {/* Convert */}
+            <button
+              type="submit"
+              className="w-full bg-blue-600 text-white px-4 py-3 rounded-lg"
+            >
+              Convert {from.toUpperCase()} to {to.toUpperCase()}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
 }
 
-export default App
+export default App;
