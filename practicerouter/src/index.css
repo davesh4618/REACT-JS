@@ -1,0 +1,117 @@
+
+/* Reset default browser styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body styling */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f7fb;
+  color: #1e293b;
+  min-height: 100vh;
+}
+
+/* Navigation container */
+#root {
+  min-height: 100vh;
+}
+
+/* Navigation links */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Navigation bar */
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  padding: 20px;
+  background-color: #1e293b;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Navigation headings */
+nav h1 {
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+/* Hover effect */
+nav a:hover h1 {
+  color: #38bdf8;
+}
+
+/* Page headings */
+h1 {
+  color: #2563eb;
+  font-size: 36px;
+  text-align: center;
+  margin: 30px 0;
+}
+
+/* Main content */
+main {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Paragraphs */
+p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #475569;
+  margin-bottom: 20px;
+}
+
+/* Buttons */
+button {
+  padding: 12px 24px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Mobile responsive design */
+@media (max-width: 600px) {
+  nav {
+    gap: 20px;
+    padding: 15px;
+  }
+
+  nav h1 {
+    font-size: 16px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  main {
+    margin: 20px;
+    padding: 20px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+}
