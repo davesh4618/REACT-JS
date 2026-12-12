@@ -72,6 +72,18 @@ export default function Header() {
                   Contact
                 </NavLink>
               </li>
+              <li>
+                <NavLink
+                  to="/github"
+                  className={({ isActive }) =>
+                    `block py-2 duration-200 ${
+                      isActive ? "text-orange-700" : "text-gray-700"
+                    } hover:text-orange-700`
+                  }
+                >
+                  Github
+                </NavLink>
+              </li>
             </ul>
           </div>
         </div>
