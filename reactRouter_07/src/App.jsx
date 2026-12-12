@@ -9,7 +9,6 @@ function App() {
 
   return (
     <>
-      <p className="bg-green-200">hello</p>
       <Header></Header>
       <Home></Home>
       <Footer></Footer>
